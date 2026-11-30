@@ -3,34 +3,34 @@
 <main><p><a href="index.html">&larr; Back to all guides</a></p>
 <h1>How to log in to Bitwarden</h1>
 <p>Bitwarden is where Bunchtech keeps shared and personal passwords. You sign in with your normal Bunchtech Microsoft account. <strong>There is no separate Bitwarden password to set or remember.</strong></p>
-<div class="note"><strong>Important:</strong> Bunchtech's Bitwarden is on the <strong>EU</strong> server. Use <code>vault.bitwarden.eu</code>, not <code>vault.bitwarden.com</code>. On the wrong one, single sign-on won't find Bunchtech.</div>
+<div class="note"><strong>Important:</strong> Bunchtech's Bitwarden is on the <strong>EU</strong> server. Go straight to <a href="https://vault.bitwarden.eu">vault.bitwarden.eu</a>. If you start from bitwarden.com you land on the US server, and single sign-on fails with <em>"Invalid SSO identifier"</em>. Step 4 shows how to switch.</div>
 <h2>Before you start</h2>
-<ul><li>You have a Bunchtech Microsoft 365 account (you@bunchtech.io) and can complete the usual sign-in approval.</li></ul>
+<ul><li>You have a Bunchtech Microsoft 365 account (you@bunchtech.io) and can complete the usual sign-in approval.</li><li>IT has added you to Bitwarden. If it says you aren't allowed, contact support.</li></ul>
 <h2>Log in on the web</h2>
 <ol>
-<li>Go to <a href="https://vault.bitwarden.eu">vault.bitwarden.eu</a>.</li>
-<li>Enter your Bunchtech email address and select <strong>Continue</strong>.</li>
-<li>Select <strong>Enterprise single sign-on</strong>. If asked for an organisation identifier, enter <code>bunchtech</code>.</li>
-<li>Sign in with your Bunchtech Microsoft account and approve the multi-factor prompt.</li>
-<li>If asked, choose to <strong>remember this device</strong> on your own work laptop. Don't tick it on a shared computer.</li>
+<li>Go to <a href="https://vault.bitwarden.eu">vault.bitwarden.eu</a>. You'll see the login page.<figure><img src="img/bw-1-login.png" alt="The Bitwarden login page. Don’t type a password here."><figcaption>The Bitwarden login page. Don’t type a password here.</figcaption></figure></li>
+<li>Enter your Bunchtech email address, then select <strong>Use single sign-on</strong> (not Continue). Don't use the passkey option.<figure><img src="img/bw-2-sso.png" alt="The single sign-on page asks for an SSO identifier."><figcaption>The single sign-on page asks for an SSO identifier.</figcaption></figure></li>
+<li>Enter the SSO identifier <code>bunchtech</code> and select <strong>Continue</strong>.</li>
+<li><strong>If you see "Invalid SSO identifier":</strong> check the line at the bottom of the page. It must say <strong>Accessing: bitwarden.eu</strong>. If it says bitwarden.com, click it and choose <strong>bitwarden.eu</strong>, then enter the identifier again.<figure><img src="img/bw-3-region.png" alt="Click the “Accessing” link at the bottom of the page and choose bitwarden.eu."><figcaption>Click the “Accessing” link at the bottom of the page and choose bitwarden.eu.</figcaption></figure><figure><img src="img/bw-4-identifier.png" alt="Identifier entered and the footer shows bitwarden.eu. Now select Continue."><figcaption>Identifier entered and the footer shows bitwarden.eu. Now select Continue.</figcaption></figure></li>
+<li>Choose your Bunchtech Microsoft account, enter your password if asked, and approve the MFA prompt.</li>
 <li>Your vault opens.</li></ol>
 <h2>Log in on the browser extension</h2>
 <ol>
 <li>Click the Bitwarden icon in your browser toolbar.</li>
 <li>Before logging in, select the <strong>region</strong> dropdown at the top (it may say bitwarden.com) and choose <strong>bitwarden.eu</strong>.</li>
-<li>Enter your email, select <strong>Continue</strong>, then <strong>Enterprise single sign-on</strong> and follow the Microsoft prompts as above.</li></ol>
+<li>Enter your email, select <strong>Continue</strong>, then <strong>Use single sign-on</strong>. Enter <code>bunchtech</code> if asked, and follow the Microsoft prompts.</li></ol>
 <h2>Log in on your phone</h2>
 <ol>
 <li>Install Bitwarden from the App Store or Google Play.</li>
 <li>On the first screen, tap the region dropdown and choose <strong>bitwarden.eu</strong>.</li>
-<li>Enter your email, then tap <strong>Enterprise single sign-on</strong> and sign in with Microsoft.</li></ol>
+<li>Enter your email, tap <strong>Use single sign-on</strong>, enter <code>bunchtech</code> and sign in with Microsoft.</li></ol>
 <h2>Logging in on a new device</h2>
 <p>The first time you use a new computer or phone, Bitwarden may ask for approval before it opens your vault. Approve it from a device you already use, or ask support to approve it.</p>
 <h2>If something goes wrong</h2>
 <ul>
-<li><strong>"Organisation not found" or SSO fails:</strong> check the region is bitwarden.eu and the identifier is <code>bunchtech</code>.</li>
-<li><strong>Microsoft says access is blocked:</strong> your device may not be enrolled or compliant. Contact support.</li>
+<li><strong>"Invalid SSO identifier":</strong> you're on the US server. Switch to <strong>bitwarden.eu</strong> as in step 4.</li>
+<li><strong>Microsoft says access is blocked or your account isn't assigned:</strong> contact support. IT may need to give you access to the app.</li>
+<li><strong>Microsoft says your device isn't compliant:</strong> your device may not be enrolled yet. See the <a href="intune-enrolment.html">Intune enrolment guide</a>.</li>
 <li><strong>Waiting for approval on a new device:</strong> contact support.</li></ul>
 <h2>Need help?</h2>
-<p>Email <a href="mailto:support@sumo-tech.co.uk">support@sumo-tech.co.uk</a>. Typical response time is within 48 hours.</p>
-</main><footer>Maintained by Sumo Tech Ltd</footer></body></html>
+<p>Email <a href="mailto:support@sumo-tech.co.uk">support@sumo-tech.co.uk</a>. Typical response time is within 48 hours.</p></main><footer>Maintained by Sumo Tech Ltd</footer></body></html>
