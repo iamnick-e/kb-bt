@@ -1,0 +1,33 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tailscale: what it protects, and exit nodes</title><link rel="stylesheet" href="style.css"></head><body>
+<header><a href="index.html">Bunchtech Knowledge Base</a></header>
+<main><p><a href="index.html">&larr; Back to all guides</a></p>
+<h1>Tailscale: what it protects, and exit nodes</h1>
+<h2>Does being connected protect everything I do?</h2>
+<p><strong>No.</strong> Being connected to Tailscale does not, on its own, protect all of your internet traffic.</p>
+<table><tr><th>Situation</th><th>What goes through Tailscale</th><th>Everything else</th></tr><tr><td>Connected, no exit node (normal)</td><td>Traffic to other Bunchtech devices and resources on the tailnet. This is encrypted end to end.</td><td>Goes out over your own connection (home, hotel, café Wi-Fi) as it always does. Tailscale does not add protection to it, and does not filter or block websites.</td></tr><tr><td>Connected, using an exit node</td><td>Everything. All of your internet traffic goes through the tunnel to the exit node and out from there.</td><td>Nothing, because it all goes through the tunnel.</td></tr></table>
+<div class="note"><strong>In short:</strong> Tailscale gives you private access to Bunchtech resources. Your safety on public Wi-Fi comes from your managed laptop (Intune and Defender), web addresses starting <code>https://</code>, and Microsoft 365 sign-in with MFA. An exit node adds protection for all your traffic, but only when you choose it.</div>
+<h2>When to use an exit node</h2>
+<ul><li>You are on public or untrusted Wi-Fi (airport, hotel, café) and want all your traffic protected.</li><li>You need to appear to be browsing from the exit node's location, for example to reach something limited to the office's internet address.</li></ul>
+<h2>When not to</h2>
+<ul><li>At home or on a trusted network. It slows browsing and calls, because everything goes via the exit node and its internet connection.</li><li>If the exit node is switched off or offline, you lose internet access until you select <strong>None</strong>.</li></ul>
+<h2>Use an exit node (staff)</h2>
+<p>This only works once IT has set up an exit node. If there isn't one in the list, contact support.</p>
+<h3>Windows</h3>
+<ol><li>Click the Tailscale icon in the system tray (bottom right).</li><li>Select <strong>Exit node</strong>, then choose the exit node from the list.</li><li>To switch it off, select <strong>Exit node</strong> again and choose <strong>None</strong>.</li></ol>
+<h3>Mac</h3>
+<ol><li>Click the Tailscale icon in the menu bar at the top of the screen.</li><li>Select <strong>Exit node</strong>, then choose the exit node from the list.</li><li>To switch it off, select <strong>Exit node</strong> again and choose <strong>None</strong>.</li></ol>
+<p>Tailscale shows an indicator on the icon while an exit node is in use. If you need to reach a printer or device on your home network while it is on, tick <strong>Allow local network access</strong> in the same menu.</p>
+<h2>Set up an exit node (IT)</h2>
+<p>An exit node is a device that stays on, with a good internet connection, that other devices send their traffic through. Use a machine that is always on, such as a small server in the office or a cloud server. Don't use a laptop that is closed or travels.</p>
+<h3>Option 1: Windows or Mac</h3>
+<ol><li>Install Tailscale on the machine and sign in with a Bunchtech account.</li><li>Click the Tailscale icon, choose <strong>Exit node</strong>, then <strong>Run exit node</strong>.</li><li>Approve it in the admin console (below).</li></ol>
+<h3>Option 2: Linux server</h3>
+<ol><li>Install Tailscale from <a href='https://tailscale.com/download'>tailscale.com/download</a>.</li><li>Turn on IP forwarding so the machine can pass traffic along (see Tailscale's exit node guide for the exact commands).</li><li>Run <code>sudo tailscale up --advertise-exit-node</code> and sign in.</li><li>Approve it in the admin console (below).</li></ol>
+<h3>Approve it in the admin console</h3>
+<ol><li>Go to <a href='https://login.tailscale.com/admin/machines'>login.tailscale.com/admin/machines</a>.</li><li>Find the machine. It shows an <strong>Exit node</strong> badge, with a note that the route needs approval.</li><li>Select the three dots at the end of the row, then <strong>Edit route settings</strong>.</li><li>Tick <strong>Use as exit node</strong> and save.</li><li>On the machine, turn off key expiry (three dots, then <strong>Disable key expiry</strong>) so it doesn't log out and silently stop working.</li></ol>
+<h3>Check it works</h3>
+<ol><li>On a staff laptop, open the Tailscale menu and choose the exit node under <strong>Exit node</strong>.</li><li>Go to a site that shows your public address. It should show the exit node's address, not your current location.</li><li>Select <strong>None</strong> afterwards.</li></ol>
+<h3>Things to know</h3>
+<ul><li>Exit node access is controlled by the tailnet's access rules. If staff can't see or use it, the rules need to allow access to the internet through the exit node.</li><li>The exit node's internet connection and uptime limit everyone using it. If it goes down, staff using it lose internet access until they choose <strong>None</strong>.</li><li>Tailscale doesn't provide exit nodes in other countries. You need your own machine in that country, or an add-on.</li><li>An exit node doesn't filter websites. For that, use web protection on the laptops themselves.</li></ul>
+<h2>Need help?</h2>
+<p>Email <a href="mailto:support@sumo-tech.co.uk">support@sumo-tech.co.uk</a>. Typical response time is within 48 hours.</p></main><footer>Maintained by Sumo Tech Ltd</footer></body></html>
